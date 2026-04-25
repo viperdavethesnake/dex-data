@@ -1,0 +1,26 @@
+-- =============================================================================
+-- Views, materialized views, and TimescaleDB continuous aggregates.
+-- Placeholder only — no views defined yet.
+--
+-- Candidates for future definition (add via migration, not here directly):
+--
+-- Continuous aggregates (TimescaleDB):
+--   swaps_1min_ohlcv   — OHLCV candles per (pool_address, 1 minute bucket)
+--   swaps_5min_ohlcv   — OHLCV candles per (pool_address, 5 minute bucket)
+--   swaps_1h_ohlcv     — OHLCV candles per (pool_address, 1 hour bucket)
+--   These feed the price/volume feature vectors for ML training.
+--
+-- Standard views:
+--   active_launches    — launches with at least one swap in the last 24h
+--   pending_outcomes   — launches where a t_offset_seconds checkpoint is
+--                        overdue (snapshot_time < now() but no outcome row yet)
+--   enrichment_queue   — launches with NULL deployer_age_days or top10_holder_pct
+--                        (used by the enrichment worker to find work)
+--
+-- Materialized views (refresh on schedule):
+--   deployer_stats     — per deployer: launch count, rug rate, avg peak multiplier
+--   token_leaderboard  — top tokens by volume in rolling 24h window
+--
+-- Define views in db/migrations/, not here, once query patterns are validated
+-- against real data.
+-- =============================================================================
